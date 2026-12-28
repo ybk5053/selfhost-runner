@@ -36,6 +36,7 @@ jobs:
           oci: true # optional, default is false
           # 'Same as input 'platform', use this for multiple platforms. Seperate them by a comma'
           platforms: linux/amd64,linux/arm64 # optional
+          containerfiles: ./Containerfile
 
       - name: Push To Registry
         # You may pin to the exact commit or the version.

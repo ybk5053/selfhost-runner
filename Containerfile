@@ -26,11 +26,13 @@ RUN useradd -m -s /bin/bash runner \
 USER runner
 WORKDIR /home/runner/actions-runner
 
-RUN curl -o actions-runner-linux-x64.tar.gz -L \
-    $(curl -s https://api.github.com/repos/actions/runner/releases/latest | jq -r '.assets[].browser_download_url' | grep "linux-x64" | head -n1) \
-    && tar xzf ./actions-runner-linux-x64.tar.gz \
-    && rm actions-runner-linux-x64.tar.gz
+ARG TARGETARCH
+RUN arch=$([ "$TARGETARCH" = arm64 ] && echo arm64 || echo x64 \
+    && url=$(curl -s https://api.github.com/repos/actions/runner/releases/latest | jq -r -- arg a "linux-$arch-" '.assets[] | select(.name | startswith("actions-runner-" + $a)) | .browser_download_url') \
+    && curl -o actions-runner.tar.gz -L "$url" \
+    && tar xzf ./actions-runner.tar.gz \
+    && rm -rf actions-runner.tar.gz externals/node*_alpine
 
 ADD --chmod=755 https://raw.githubusercontent.com/ybk5053/selfhost-runner/refs/heads/main/start-runner.sh ./start-runner.sh
 
-ENTRYPOINT start-runner.sh
+ENTRYPOINT ["./start-runner.sh"]

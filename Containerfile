@@ -2,7 +2,7 @@ FROM docker.io/library/debian:stable-slim
 
 ENV DEBIAN_FRONTEND=noninteractive
 
-# RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl \
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl jq\
 #    gettext-base git jq tar unzip sudo libicu76 libssl3t64 libkrb5-3 zlib1g liblttng-ust1t64 libatomic1 \
 #    && rm -rf /var/lib/apt/lists/*
 

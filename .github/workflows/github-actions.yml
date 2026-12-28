@@ -28,7 +28,7 @@ jobs:
         id: build
         # You may pin to the exact commit or the version.
         # uses: redhat-actions/buildah-build@7a95fa7ee0f02d552a32753e7414641a04307056
-        uses: redhat-actions/buildah-build@v2
+        uses: redhat-actions/buildah-build@v3
         with:
           # The name (reference) of the image to build
           image: ${{ env.IMAGE_NAME }}

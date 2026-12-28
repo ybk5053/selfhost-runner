@@ -31,4 +31,6 @@ RUN curl -o actions-runner-linux-x64.tar.gz -L \
     && tar xzf ./actions-runner-linux-x64.tar.gz \
     && rm actions-runner-linux-x64.tar.gz
 
+ADD --chmod=755 https://raw.githubusercontent.com/ybk5053/selfhost-runner/refs/heads/main/start-runner.sh ./start-runner.sh
+
 ENTRYPOINT start-runner.sh

@@ -20,8 +20,8 @@ RUN case "$TARGETARCH" in amd64) arch=x64 ;; arm64) arch=arm64 ;; *) echo "bad T
     && tar xzf ./actions-runner.tar.gz \
     && rm -rf actions-runner.tar.gz externals/node*_alpine
     
-ADD --chown=runner:runner --chmod=755 https://raw.githubusercontent.com/ybk5053/selfhost-runner/refs/heads/main/cleanup.sh ./cleanup.sh
-ENV ACTIONS_RUNNER_HOOK_JOB_COMPLETED=/home.runner/actions-runner/cleanup.sh
+COPY --chown=runner:runner --chmod=755 cleanup.sh ./cleanup.sh
+ENV ACTIONS_RUNNER_HOOK_JOB_COMPLETED=/home/runner/actions-runner/cleanup.sh
 
-ADD --chown=runner:runner --chmod=755 https://raw.githubusercontent.com/ybk5053/selfhost-runner/refs/heads/main/start-runner.sh ./start-runner.sh
+COPY --chown=runner:runner --chmod=755 start-runner.sh ./start-runner.sh
 ENTRYPOINT ["./start-runner.sh"]

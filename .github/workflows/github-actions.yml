@@ -41,7 +41,7 @@ jobs:
       - name: Push To Registry
         # You may pin to the exact commit or the version.
         # uses: redhat-actions/push-to-registry@5ed88d269cf581ea9ef6dd6806d01562096bee9c
-        uses: redhat-actions/push-to-registry@v2
+        uses: redhat-actions/push-to-registry@v3
         with:
           # Name of the image/manifest to push (e.g. username/imagename or imagename)
           image: ${{ steps.build.outputs.image }} # optional

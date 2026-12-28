@@ -11,8 +11,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     tar \
     unzip \
     sudo \
-    libicu-dev \
-    libssl-dev \
+    libicu \
+    libssl3 \
     libkrb5-3 \
     zlib1g \
     liblttng-ust1 \

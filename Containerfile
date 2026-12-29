@@ -13,8 +13,12 @@ USER runner
 WORKDIR /home/runner/actions-runner
 
 ARG TARGETARCH
-RUN case "$TARGETARCH" in amd64) arch=x64 ;; arm64) arch=arm64 ;; *) echo "bad TARGETARCH: $TARGETARCH"; exit 1 ;; esac \
-    && url=$(curl -s https://api.github.com/repos/actions/runner/releases/latest \
+RUN --mount=type=secret,id=github_token,uid=1000,required=false \
+    case "$TARGETARCH" in amd64) arch=x64 ;; arm64) arch=arm64 ;; *) echo "bad TARGETARCH: $TARGETARCH"; exit 1 ;; esac \
+    && auth_header="" && if [ -s /run/secrets/github_token ]; then \
+    auth_header="Authorization: Bearer $(cat /run/secrets/github_token)"; \
+    fi \
+    && url=$(curl -fsSL ${auth_header:+-H "$auth_header"} https://api.github.com/repos/actions/runner/releases/latest \
     | jq -r --arg a "linux-$arch-" '[ .assets[] | select(.name | startswith("actions-runner-" + $a)) | .browser_download_url ] | if length == 1 then .[0] else error("expected 1 asset") end') \
     && curl -fsSL "$url" -o actions-runner.tar.gz \
     && tar xzf ./actions-runner.tar.gz \

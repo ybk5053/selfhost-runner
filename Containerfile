@@ -2,12 +2,12 @@ FROM docker.io/library/debian:stable-slim
 
 ENV DEBIAN_FRONTEND=noninteractive
 
-RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl jq \
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl jq systemd \
     gettext-base git tar unzip sudo libicu76 libssl3t64 libkrb5-3 zlib1g liblttng-ust1t64 libatomic1 \
     && rm -rf /var/lib/apt/lists/*
 
 # Create a non-root user for the runner
-RUN useradd -m -s /bin/bash runner && usermod -aG sudo runner
+RUN useradd -m -u 1000 -s /bin/bash runner && usermod -aG sudo runner
 
 USER runner
 WORKDIR /home/runner/actions-runner

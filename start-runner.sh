@@ -3,6 +3,7 @@ set -e
 
 # Navigate to the directory where this script lives
 cd "$(dirname "$0")"
+cd actions-runner
 
 # Check if the .runner file exists
 if [ ! -f ".runner" ]; then

@@ -23,6 +23,8 @@ RUN --mount=type=secret,id=github_token,uid=1000,required=false \
     && curl -fsSL "$url" -o actions-runner.tar.gz \
     && tar xzf ./actions-runner.tar.gz \
     && rm -rf actions-runner.tar.gz externals/node*_alpine
+
+WORKDIR /home/runner
     
 COPY --chown=runner:runner --chmod=755 cleanup.sh ./cleanup.sh
 ENV ACTIONS_RUNNER_HOOK_JOB_COMPLETED=/home/runner/actions-runner/cleanup.sh

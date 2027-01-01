@@ -27,7 +27,7 @@ RUN --mount=type=secret,id=github_token,uid=1000,required=false \
 WORKDIR /home/runner
     
 COPY --chown=runner:runner --chmod=755 cleanup.sh ./cleanup.sh
-ENV ACTIONS_RUNNER_HOOK_JOB_COMPLETED=/home/runner/actions-runner/cleanup.sh
+ENV ACTIONS_RUNNER_HOOK_JOB_COMPLETED=/home/runner/cleanup.sh
 
 COPY --chown=runner:runner --chmod=755 start-runner.sh ./start-runner.sh
 ENTRYPOINT ["./start-runner.sh"]
